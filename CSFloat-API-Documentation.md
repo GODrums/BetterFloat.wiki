@@ -25,6 +25,10 @@ async function fetchCSFloat(endpoint, searchString) {
 }
 ```
 
+## Common Types
+
+### CSFloatItem
+
 ## v1/listings
 
 #### General information
@@ -32,6 +36,9 @@ async function fetchCSFloat(endpoint, searchString) {
 | Source | https://csfloat.com/ |
 |----------|:-------------|
 | Usage | common request on CSFloat's home page |
+| Requires Auth | ❎ |
+| Rate Limits | 5 requests / 1min |
+| Recommended Timeout | ~30s / request |
 
 #### Request
 
@@ -40,7 +47,7 @@ Example request: `https://csfloat.com/api/v1/listings?limit=30&sort_by=highest_d
 | Parameter | Type | Description | 
 |----------|:-------------|:------|
 | limit | `number` <=30 | Maximum amount of requested listings |
-| sort_by | "highest_discount" | Listing sort method |
+| sort_by | "highest_discount" \| "most_recent" | Listing sort method |
 | type | 'buy now' \| 'auction' | Types of desired listings |
 | min_price | `number` | Minimum price of listings |
 
@@ -51,3 +58,10 @@ Example request: `https://csfloat.com/api/v1/listings?limit=30&sort_by=highest_d
 | id | `string` | `"639373541527127967"` | Unique ID |
 | is_seller | `boolean` | `false` | True if this is your own item |
 | is_watchlisted | `boolean` | `false` | True if you watchlisted this item |
+| item | [CSFloatItem](#CSFloatItem) | - | General item related information |
+| price | `number` | `2500` | Price in USD (cent). Format: '2500' -> $25 |
+| reference | CSFloatReference | - | Reference data by Float Appraiser regarding the item |
+| seller | CSFloatSeller | - | Public data about the seller account.  |
+| state | `'listed' \| 'delisted'` | - | Public data about the seller account.  |
+| type | `'buy now' \| 'auction'` | - | Equals to the one sent in the request parameters.  |
+| watchers | `number` > 0 | `1` | Numbers of watchers of a listing.  |
