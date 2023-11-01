@@ -5,6 +5,14 @@ This is done through the browser's `window.XMLHttpRequest.prototype` object.
 
 ***
 
+# Table of contents:
+ - [Common Types](#Common-Types)
+ - [v1/listings](#v1/listings)
+
+
+***
+
+
 # CSFloat API
 
 Common API base URL: `https://csfloat.com/api/`
@@ -24,10 +32,6 @@ async function fetchCSFloat(endpoint, searchString) {
   return await fetch(`https://csfloat.com/api/` + endpoint + searchString).then(response => response.json());
 }
 ```
-
-# Table of contents:
- - [Common Types](#Common-Types)
- - [v1/listings](#v1/listings)
 
 ## Common Types
 
