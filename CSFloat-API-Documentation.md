@@ -154,8 +154,6 @@ Example request: `https://csfloat.com/api/v1/listings/639926508831508066`
 
 #### Response
 
-Same as on [v1/listing](#v1/listing)
-
 Single object of type [Listing](#CSFloatListing). Also contains an [Item](#CSFloatItem) object.
 | Name | Type | Example | Description | 
 |----------|:-------------|:------|:------|
