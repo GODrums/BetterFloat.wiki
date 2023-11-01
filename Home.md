@@ -6,5 +6,5 @@ This wiki will grow over time to provide further insights into the information I
 
 **There is no liability provided for the correctness of the contents of this wiki.**
 
-** Table of Contents**
+**Table of Contents:**
 1. [CSFloat API Documentation](../CSFloat-API-Documentation)
