@@ -5,10 +5,9 @@ This is done through the browser's `window.XMLHttpRequest.prototype` object.
 
 ***
 
-# Table of contents:
+# Table of contents
  - [Common Types](#Common-Types)
  - [v1/listings](#v1/listings)
-
 
 ***
 
