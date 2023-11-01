@@ -29,6 +29,56 @@ async function fetchCSFloat(endpoint, searchString) {
 
 ### CSFloatItem
 
+| Name | Type | Example | Description | 
+|----------|:-------------|:------|:------|
+| asset_id | `string` | `"34197156135"` | |
+| def_index | `number` | `1209` |  |
+| has_screenshot | `boolean` | `true` |  |
+| icon_url | `string` | `"-9a81dlWLwJ2UUGcVs_ns..."` |  |
+| is_commodity | `boolean` | `true` |  |
+| item_name | `string` | `"nitr0 (Foil) \| Cluj-Napoca 2015"` |  |
+| market_hash_name | `string` | `"Sticker \| nitr0 (Foil) \| Cluj-Napoca 2015"` |  |
+| rarity | `number` | `5` |  |
+| scm | `{price: number, volume: number}` | `{price: 2271, volume: 0}` |  Steam market data of this item |
+| sticker_index | `number` | `849` |  |
+| tradable | `0 \| 1` | `0` |  |
+| type| `string` | `"sticker"` |  |
+| type_name| `string` | `"Sticker"` |  |
+
+### CSFloatSeller
+
+| Name | Type | Example | Description | 
+|----------|-------------|------|------|
+| away | `boolean` | `true` | |
+| flags | `number` | `48` |  |
+| has_valid_steam_api_key | `boolean` | `true` |  |
+| obfuscated_id | `string` | `"12710774309940045613"` | Obfuscated ID of the seller. Unique but does not give away the original ID. |
+| online | `boolean` | `true` |  |
+| stall_public | `boolean` | `true` |  |
+| statistics | [CSFloatSellerStatistics](#CSFloatSellerStatistics) | - |  |
+| verification_mode | `string` | `"key"` |  |
+
+### CSFloatSellerStatistics
+
+| Name | Type | Example | Description | 
+|----------|-------------|------|------|
+| median_trade_time| `number` | `64` | |
+| total_avoided_trades | `number` | `0` |  |
+| total_failed_trades | `number` | `0` |  |
+| total_trades | `number` | `0` |  |
+| total_verified_trades | `number` | `0` |  |
+
+### CSFloatReference
+
+Data provided by the Float Appraiser. Displayed in the popup on hover over the Float Appraiser text.
+
+| Name | Type | Example | Description | 
+|----------|-------------|------|------|
+| base_price | `number` | `2872` | Price in USD (cent). Format: '2872' -> $28.72 |
+| last_updated | `string` | `"2023-10-31T19:54:20.625276Z"` | Time of the last Float Appraiser update. |
+| predicted_price | `number` | `2872` | Base Price including all markups. |
+| quantity | `number` | `10` | Number of recorded sales used to train the Float Appraiser. |
+
 ## v1/listings
 
 #### General information
