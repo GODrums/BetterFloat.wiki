@@ -8,6 +8,7 @@ This is done through the browser's natural `window.XMLHttpRequest.prototype` obj
 # Table of contents
 1. [Common Types](#Common-Types)
 2. [v1/listings](#v1/listings)
+2. [v1/listings/:id](#v1/listings/:id)
 
 ***
 
@@ -33,6 +34,22 @@ async function fetchCSFloat(endpoint, searchString) {
 ```
 
 ## Common Types
+
+### CSFloatListing
+
+| Name | Type | Example | Description | 
+|----------|:-------------|:------|:------|
+| created_at | `string` | `"2023-10-31T08:02:11.286404Z"` | Creation date of the listing |
+| id | `string` | `"639373541527127967"` | Unique ID |
+| is_seller | `boolean` | `false` | True if this is your own item |
+| is_watchlisted | `boolean` | `false` | True if you watchlisted this item |
+| item | [CSFloatItem](#CSFloatItem) | - | General item related information |
+| price | `number` | `2500` | Price in USD (cent). Format: '2500' -> $25 |
+| reference | [CSFloatReference](#CSFloatReference) | - | Reference data by Float Appraiser regarding the item |
+| seller | [CSFloatSeller](#CSFloatSeller) | - | Public data about the seller account.  |
+| state | `'listed' \| 'delisted'` | - | Current listing state.  |
+| type | `'buy now' \| 'auction'` | - | Equals to the one sent in the request parameters.  |
+| watchers | `number` > 0 | `1` | Numbers of watchers of a listing.  |
 
 ### CSFloatItem
 
@@ -109,6 +126,36 @@ Example request: `https://csfloat.com/api/v1/listings?limit=30&sort_by=highest_d
 | min_price | `number` | Minimum price of listings |
 
 #### Response
+
+Array of [Listings](#CSFloatListing). Each listing also contains an [Item](#CSFloatItem) object.
+| Name | Type | Example | Description | 
+|----------|:-------------|:------|:------|
+| - | Array<[Listing](#CSFloatListing)> | `[]` | Array of listings |
+
+## v1/listings/:id
+
+#### General information
+
+| Source | https://csfloat.com/item/:id |
+|----------|:-------------|
+| URL wildcard :id | ID of the requested listing |
+| Usage | common request when loading single items (only on initial page load) |
+| Requires Auth | ❎ |
+| Rate Limits | unknown |
+| Recommended Timeout | ~30s / request |
+
+#### Request
+
+Example request: `https://csfloat.com/api/v1/listings/639926508831508066`
+
+| Parameter | Type | Description | 
+|----------|:-------------|:------|
+| - | - | No parameters on this endpoint |
+
+#### Response
+
+Same as on [v1/listing](#v1/listing)
+
 | Name | Type | Example | Description | 
 |----------|:-------------|:------|:------|
 | created_at | `string` | `"2023-10-31T08:02:11.286404Z"` | Creation date of the listing |
@@ -117,8 +164,8 @@ Example request: `https://csfloat.com/api/v1/listings?limit=30&sort_by=highest_d
 | is_watchlisted | `boolean` | `false` | True if you watchlisted this item |
 | item | [CSFloatItem](#CSFloatItem) | - | General item related information |
 | price | `number` | `2500` | Price in USD (cent). Format: '2500' -> $25 |
-| reference | CSFloatReference | - | Reference data by Float Appraiser regarding the item |
-| seller | CSFloatSeller | - | Public data about the seller account.  |
-| state | `'listed' \| 'delisted'` | - | Public data about the seller account.  |
+| reference | [CSFloatReference](#CSFloatReference) | - | Reference data by Float Appraiser regarding the item |
+| seller | [CSFloatSeller](#CSFloatSeller) | - | Public data about the seller account.  |
+| state | `'listed' \| 'delisted'` | - | Current listing state.  |
 | type | `'buy now' \| 'auction'` | - | Equals to the one sent in the request parameters.  |
 | watchers | `number` > 0 | `1` | Numbers of watchers of a listing.  |
