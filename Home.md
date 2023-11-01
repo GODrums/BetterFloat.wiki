@@ -10,4 +10,4 @@ This wiki will grow over time to provide further insights into the information I
 
 
 **Table of Contents:**
-1. [CSFloat API Documentation](../CSFloat-API-Documentation)
+1. [[CSFloat API Documentation|CSFloat-API-Documentation]]
