@@ -1,7 +1,7 @@
-BetterFloat uses the CSFloat's internal API for more information about listed items.
+BetterFloat uses CSFloat's internal API for detailed information about listed items.
 
-For that, BetterFloat intercepts the website's own requests. 
-This is done through the browser's `window.XMLHttpRequest.prototype` object.
+For that, BetterFloat intercepts (without modifying) the website's own requests. Rarely requests are sent by BetterFloat itself. 
+This is done through the browser's natural `window.XMLHttpRequest.prototype` object.
 
 ***
 
