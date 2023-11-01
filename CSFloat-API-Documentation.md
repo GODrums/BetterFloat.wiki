@@ -25,7 +25,7 @@ async function fetchCSFloat(endpoint, searchString) {
 }
 ```
 
- **Table of contents:**
+# Table of contents:
  - [Common Types](#Common-Types)
  - [v1/listings](#v1/listings)
 
