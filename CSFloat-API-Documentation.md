@@ -6,8 +6,8 @@ This is done through the browser's `window.XMLHttpRequest.prototype` object.
 ***
 
 # Table of contents
- - [Common Types](#Common-Types)
- - [v1/listings](#v1/listings)
+1. [Common Types](#Common-Types)
+2. [v1/listings](#v1/listings)
 
 ***
 
