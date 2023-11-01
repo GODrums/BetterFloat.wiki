@@ -156,16 +156,7 @@ Example request: `https://csfloat.com/api/v1/listings/639926508831508066`
 
 Same as on [v1/listing](#v1/listing)
 
+Single object of type [Listing](#CSFloatListing). Also contains an [Item](#CSFloatItem) object.
 | Name | Type | Example | Description | 
 |----------|:-------------|:------|:------|
-| created_at | `string` | `"2023-10-31T08:02:11.286404Z"` | Creation date of the listing |
-| id | `string` | `"639373541527127967"` | Unique ID |
-| is_seller | `boolean` | `false` | True if this is your own item |
-| is_watchlisted | `boolean` | `false` | True if you watchlisted this item |
-| item | [CSFloatItem](#CSFloatItem) | - | General item related information |
-| price | `number` | `2500` | Price in USD (cent). Format: '2500' -> $25 |
-| reference | [CSFloatReference](#CSFloatReference) | - | Reference data by Float Appraiser regarding the item |
-| seller | [CSFloatSeller](#CSFloatSeller) | - | Public data about the seller account.  |
-| state | `'listed' \| 'delisted'` | - | Current listing state.  |
-| type | `'buy now' \| 'auction'` | - | Equals to the one sent in the request parameters.  |
-| watchers | `number` > 0 | `1` | Numbers of watchers of a listing.  |
+| - | [Listing](#CSFloatListing) | - | A single listing object |
